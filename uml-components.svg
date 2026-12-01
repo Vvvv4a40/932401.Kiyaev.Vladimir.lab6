@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="699" viewBox="0 0 1160 699" xml:lang="ru" role="img" aria-labelledby="diagram-title diagram-description">
+  <title id="diagram-title">Лабораторная №6 — Курсы валют</title>
+  <desc id="diagram-description">Диаграмма компонентов UML. main.js запрашивает курсы. Сервер возвращает JSON с кодом валюты, 7 значениями и средним. Если ответ уже в кеше, service worker может вернуть его. Сами курсы заданы в коде.</desc>
+  <defs>
+    <marker id="dependency-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1,1 L 8.5,5 L 1,9" fill="none" stroke="#58677d" stroke-width="1.25" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #202d42; }
+    .eyebrow { font-size: 15px; font-weight: 600; fill: #4c5d75; }
+    .heading { font-size: 38px; font-weight: 700; }
+    .group { font-size: 16px; font-weight: 700; fill: #42536e; }
+    .card-name { font-size: 20px; font-weight: 700; }
+    .file { font-family: Consolas, 'Courier New', monospace; font-size: 15px; fill: #415473; }
+    .details, .edge-label, .legend { font-size: 15px; fill: #47576d; }
+    .edge-label { paint-order: stroke fill; stroke: #ffffff; stroke-width: 3px; stroke-linejoin: round; }
+    .note-name { font-size: 17px; font-weight: 700; }
+    .note-body { font-size: 17px; }
+  </style>
+  <rect width="1160" height="699" fill="#ffffff"/>
+  <text x="36" y="41" class="eyebrow">Лабораторная №6 · Диаграмма компонентов UML</text>
+  <text x="36" y="91" class="heading">Курсы валют</text>
+  <g>
+    <rect x="36" y="125" width="376" height="390" rx="16" fill="#f6f8fc" stroke="#ced8e7"/>
+    <text x="60" y="157" class="group">Браузер</text>
+  </g>
+  <g>
+    <rect x="528" y="125" width="596" height="390" rx="16" fill="#f6f8fc" stroke="#ced8e7"/>
+    <text x="552" y="157" class="group">Сервер ASP.NET Core</text>
+  </g>
+  <g>
+    <path d="M 386,248 L 634,248" stroke="#58677d" stroke-width="1.7" stroke-dasharray="5 4" fill="none" marker-end="url(#dependency-arrow)"/>
+    <text x="509.5" y="235" class="edge-label" text-anchor="middle">GET /api/rates/{currency}</text>
+  </g>
+  <g>
+    <path d="M 223,303 L 223,364" stroke="#58677d" stroke-width="1.7" stroke-dasharray="5 4" fill="none" marker-end="url(#dependency-arrow)"/>
+    <text x="237" y="338.5" class="edge-label">регистрация</text>
+  </g>
+  <g>
+    <path d="M 837,303 L 837,364" stroke="#58677d" stroke-width="1.7" stroke-dasharray="5 4" fill="none" marker-end="url(#dependency-arrow)"/>
+    <text x="851" y="338.5" class="edge-label">Get(currency)</text>
+  </g>
+  <g>
+    <rect x="61" y="180" width="324" height="123" rx="11" fill="#ffffff" stroke="#abc6ee" stroke-width="1.4"/>
+    <g transform="translate(342 189)" fill="#ffffff" stroke="#1e478d" stroke-width="1.4">
+      <rect x="6" y="0" width="17" height="19" rx="1"/>
+      <rect x="2" y="4" width="8" height="4" rx="0.5"/>
+      <rect x="2" y="11" width="8" height="4" rx="0.5"/>
+    </g>
+    <text x="77" y="226" class="card-name">Страница и график</text>
+    <text x="77" y="249" class="file">public/index.html · main.js</text>
+    <text x="77" y="277" class="details">Кнопки валют, запрос и вывод</text>
+  </g>
+  <g>
+    <rect x="61" y="364" width="324" height="123" rx="11" fill="#f0faf7" stroke="#a6d2c7" stroke-width="1.4"/>
+    <g transform="translate(342 373)" fill="#f0faf7" stroke="#185d54" stroke-width="1.4">
+      <rect x="6" y="0" width="17" height="19" rx="1"/>
+      <rect x="2" y="4" width="8" height="4" rx="0.5"/>
+      <rect x="2" y="11" width="8" height="4" rx="0.5"/>
+    </g>
+    <text x="77" y="410" class="card-name">Офлайн-кеш</text>
+    <text x="77" y="433" class="file">public/sw.js · Cache Storage</text>
+    <text x="77" y="461" class="details">Файлы сайта и ответы API</text>
+  </g>
+  <g>
+    <rect x="634" y="180" width="406" height="123" rx="11" fill="#ffffff" stroke="#c9bdea" stroke-width="1.4"/>
+    <g transform="translate(997 189)" fill="#ffffff" stroke="#45336f" stroke-width="1.4">
+      <rect x="6" y="0" width="17" height="19" rx="1"/>
+      <rect x="2" y="4" width="8" height="4" rx="0.5"/>
+      <rect x="2" y="11" width="8" height="4" rx="0.5"/>
+    </g>
+    <text x="650" y="226" class="card-name">Запуск и маршруты</text>
+    <text x="650" y="249" class="file">Program.cs · CurrencyApplication.cs</text>
+    <text x="650" y="277" class="details">Раздача public и API курсов</text>
+  </g>
+  <g>
+    <rect x="634" y="364" width="406" height="123" rx="11" fill="#ffffff" stroke="#c9bdea" stroke-width="1.4"/>
+    <g transform="translate(997 373)" fill="#ffffff" stroke="#45336f" stroke-width="1.4">
+      <rect x="6" y="0" width="17" height="19" rx="1"/>
+      <rect x="2" y="4" width="8" height="4" rx="0.5"/>
+      <rect x="2" y="11" width="8" height="4" rx="0.5"/>
+    </g>
+    <text x="650" y="410" class="card-name">Данные о курсах</text>
+    <text x="650" y="433" class="file">CurrencyRates.cs</text>
+    <text x="650" y="461" class="details">Три валюты по 7 значений, расчёт среднего</text>
+  </g>
+  <g>
+    <rect x="36" y="526" width="1088" height="106" rx="13" fill="#f3f6fb"/>
+    <text x="59" y="560" class="note-name">Выбор EUR</text>
+    <text x="216" y="560" class="note-body">main.js запрашивает курсы. Сервер возвращает JSON с кодом валюты, 7 значениями и средним.</text>
+    <text x="59" y="603" class="note-name">Нет сети</text>
+    <text x="216" y="603" class="note-body">Если ответ уже в кеше, service worker может вернуть его. Сами курсы заданы в коде.</text>
+  </g>
+  <path d="M 38,671 H 80" stroke="#58677d" stroke-width="1.7" stroke-dasharray="5 4" fill="none" marker-end="url(#dependency-arrow)"/>
+  <text x="92" y="676" class="legend">Пунктирная стрелка показывает, какой компонент использует другой.</text>
+</svg>
