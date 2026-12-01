@@ -1,10 +1,11 @@
-const cacheName = 'currency-week-v2';
+const cacheName = 'currency-week-v4';
 const appShell = [
   '/',
   '/about',
   '/index.html',
   '/about.html',
   '/styles.css',
+  '/fonts/golos-text.ttf',
   '/main.js',
   '/manifest.json',
   '/icons/currency-192.svg',
@@ -22,10 +23,39 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== cacheName).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(
+        keys.filter((key) => key.startsWith('currency-week-') && key !== cacheName)
+          .map((key) => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
+
+async function fetchWithOfflineFallback(request) {
+  let response;
+  try {
+    response = await fetch(request, { cache: 'no-store' });
+  } catch {
+    const cached = await caches.match(request, { cacheName });
+    if (cached) return cached;
+
+    if (request.mode === 'navigate') {
+      const home = await caches.match('/', { cacheName });
+      if (home) return home;
+    }
+    return Response.error();
+  }
+
+  if (response.ok) {
+    try {
+      const cache = await caches.open(cacheName);
+      await cache.put(request, response.clone());
+    } catch (error) {
+      console.warn('Could not save the offline response:', error);
+    }
+  }
+  return response;
+}
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
@@ -35,28 +65,5 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.startsWith('/api/rates/')) {
-    event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(cacheName).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(request))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then((cached) => cached || fetch(request).then((response) => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(cacheName).then((cache) => cache.put(request, copy));
-      }
-      return response;
-    }).catch(() => caches.match('/')))
-  );
+  event.respondWith(fetchWithOfflineFallback(request));
 });

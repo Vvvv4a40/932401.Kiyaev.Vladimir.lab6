@@ -42,7 +42,7 @@ try
         ("/", "Курсы валют за неделю"), ("/index.html", "Курсы валют за неделю"),
         ("/about", "Владимир Кияев"), ("/about.html", "Владимир Кияев"),
         ("/styles.css", ":root"), ("/main.js", "loadRates"),
-        ("/sw.js", "currency-week-v2"), ("/manifest.json", "icons"),
+        ("/sw.js", "currency-week-v4"), ("/manifest.json", "icons"),
         ("/icons/currency-192.svg", "<svg"), ("/icons/currency-512.svg", "<svg")
     })
     {
